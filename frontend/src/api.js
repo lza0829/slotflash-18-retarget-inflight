@@ -15,6 +15,11 @@ export const api = {
   orders: () => j("/api/写闪单"),
   createOrder: (body) => j("/api/写闪单", { method: "POST", body: JSON.stringify(body) }),
   closeOrder: (id) => j(`/api/写闪单/${id}/收口`, { method: "POST" }),
+  changeTarget: (id, body) =>
+    j(`/api/写闪单/${id}/改目标`, { method: "POST", body: JSON.stringify(body) }),
+  followReplay: (id) => j(`/api/写闪单/${id}/跟随重放`),
+  targetChanges: () => j("/api/目标变更流水"),
+  setFollowArm: (arm) => j("/api/板规/跟随臂", { method: "POST", body: JSON.stringify({ arm }) }),
   boot: () => j("/api/启动链"),
   switchSlot: (body) => j("/api/启动链/切槽", { method: "POST", body: JSON.stringify(body) }),
   setBootColor: (boardId, body) =>
